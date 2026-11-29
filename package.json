@@ -1,0 +1,72 @@
+{
+  "name": "dvpl-format",
+  "displayName": "DVPL format",
+  "description": "Прозрачное редактирование .dvpl файлов World of Tanks Blitz (Wargaming) и Tanks Blitz (Lesta Games): мгновенная расшифровка и сохранение в том же формате.",
+  "version": "1.0.0",
+  "publisher": "dava.projects.blitz",
+  "license": "ISC",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onCustomEditor:dvpl.editor",
+    "onCommand:dvpl.openFile",
+    "onCommand:dvpl.pack"
+  ],
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "dvpl.editor",
+        "displayName": "DVPL format",
+        "selector": [
+          {
+            "filenamePattern": "*.dvpl"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "dvpl.openFile",
+        "title": "DVPL: Open as Text",
+        "category": "DVPL"
+      },
+      {
+        "command": "dvpl.pack",
+        "title": "DVPL: Pack active file to .dvpl",
+        "category": "DVPL"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "dvpl.openFile",
+          "when": "resourceExtname == .dvpl",
+          "group": "navigation@1"
+        }
+      ],
+      "editor/title/context": [
+        {
+          "command": "dvpl.pack",
+          "when": "resourceExtname == .dvpl",
+          "group": "navigation@2"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "DVPL format",
+      "properties": {
+        "dvpl.preserveCompression": {
+          "type": "boolean",
+          "default": true,
+          "description": "Сохранять исходный тип сжатия (NONE/LZ4/LZ4_HC) при перезаписи .dvpl."
+        }
+      }
+    }
+  }
+}
