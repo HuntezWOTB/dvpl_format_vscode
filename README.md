@@ -23,19 +23,33 @@
 
 ## Установка (локально, без магазина)
 
+> **Важно про имя папки.** Если вы скачали плагин с GitHub как архив, корневая
+> папка после распаковки будет называться **`dvpl_format_vscode-main`**.
+> Имя папки для VS Code **не критично** — расширение определяется по
+> `publisher.name` из `package.json`. Можно скопировать папку как есть либо
+> переименовать в любое понятное имя (например `dvpl-format`).
+>
+> Папка расширений VS Code у всех **своя** (зависит от имени пользователя
+> Windows). Универсальный путь: `%USERPROFILE%\.vscode\extensions\`.
+> Узнать его у себя можно в VS Code: **`Ctrl+Shift+P`** → введите
+> **`Developer: Open Extensions Folder`** — откроется нужная папка.
+>
+> В примерах ниже `<папка_плагина>` — это путь к папке плагина на вашем диске
+> (например `D:\Downloads\dvpl_format_vscode-main`).
+
 ### Вариант А — через командную строку
 
 Скопируйте папку плагина в папку расширений VS Code:
 
 ```powershell
-Copy-Item -Recurse -Force "D:\DiskE\saved\Mods-WoTB\dvpl-format-dava.projects.blitz" `
-  "C:\Users\Administrator\.vscode\extensions\dvpl-format-dava.projects.blitz"
+Copy-Item -Recurse -Force "<папка_плагина>" `
+  "$env:USERPROFILE\.vscode\extensions\"
 ```
 
-Итоговая структура:
+Итоговая структура в папке расширений (имя папки может быть любым):
 
 ```
-C:\Users\Administrator\.vscode\extensions\dvpl-format-dava.projects.blitz\
+%USERPROFILE%\.vscode\extensions\<имя_папки>\
   package.json
   extension.js
   src\dvpl-codec.js
@@ -45,12 +59,19 @@ C:\Users\Administrator\.vscode\extensions\dvpl-format-dava.projects.blitz\
   README.md
 ```
 
-### Вариант Б — упаковать в `.vsix`
+### Вариант Б — скопировать вручную
+
+1. Откройте в проводнике папку расширений: `%USERPROFILE%\.vscode\extensions\`
+   (или через **`Developer: Open Extensions Folder`** в VS Code).
+2. Скопируйте/перетащите туда папку `dvpl_format_vscode-main` целиком.
+3. При желании переименуйте папку (например в `dvpl-format`).
+
+### Вариант В — упаковать в `.vsix`
 
 Требуется установленный `node`/`npm` и глобально `vsce`:
 
 ```powershell
-cd "D:\DiskE\saved\Mods-WoTB\dvpl-format-dava.projects.blitz"
+cd "<папка_плагина>"
 npx @vscode/vsce package
 code --install-extension dvpl-format-1.0.0.vsix
 ```
